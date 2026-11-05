@@ -1,0 +1,13 @@
+{
+  "name": "encuadre-portfolio",
+  "version": "1.0.0",
+  "description": "Portfolio de fotografía Encuadre — sitio estático para GitHub Pages",
+  "private": true,
+  "scripts": {
+    "optimize": "node scripts/optimize-images.js",
+    "build": "node scripts/optimize-images.js && node scripts/build-galerias.js"
+  },
+  "devDependencies": {
+    "sharp": "^0.33.5"
+  }
+}

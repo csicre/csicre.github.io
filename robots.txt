@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Cambia la URL por la de tu sitio publicado
+Sitemap: https://USUARIO.github.io/sitemap.xml

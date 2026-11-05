@@ -1,0 +1,18 @@
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/
+
+# Node (dependencias del optimizador de imágenes)
+node_modules/
+npm-debug.log*
+
+# Temporales
+_*.log
+_*.txt
+
+# Imágenes originales (material fuente, no se publica)
+assets/originales/

@@ -1,0 +1,933 @@
+/* =========================================================
+   Encuadre — Fotografía
+   Tema oscuro · diseño responsive
+   ========================================================= */
+
+/* ---------- Fuentes locales (self-hosted) ----------
+   Subset latino. Son fuentes variables, así que un archivo
+   por familia cubre varios pesos. */
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 300 600;
+  font-display: swap;
+  src: url("../fonts/fraunces.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-weight: 300 600;
+  font-display: swap;
+  src: url("../fonts/hanken.woff2") format("woff2");
+}
+
+:root {
+  --bg: #0a0a0a;
+  --bg-soft: #121212;
+  --bg-elev: #1a1a1a;
+  --fg: #f2f2f0;
+  --fg-dim: #9a9a95;
+  --fg-faint: #6a6a66;
+  --line: rgba(255, 255, 255, 0.08);
+  --accent: #e8e4dc;
+  --maxw: 1240px;
+  --grid-gap: clamp(0.5rem, 1.2vw, 1rem); /* separación de la matriz (4 col) */
+  --title-size: clamp(1.5rem, 3.4vw, 2.3rem); /* títulos de sección y logo */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Una sola tipografía para todo el sitio (la del menú): Hanken Grotesk.
+     --serif se mantiene como alias para no tocar cada regla de títulos. */
+  --sans: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --serif: var(--sans);
+}
+
+/* ---------- Reset ligero ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-weight: 300;
+  background-color: var(--bg);
+  color: var(--fg);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: inherit; text-decoration: none; }
+
+::selection { background: var(--accent); color: #000; }
+
+/* ---------- Tipografía ---------- */
+.section-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: var(--title-size);
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  margin: 0 0 0.4em;
+}
+
+.section-desc {
+  color: var(--fg-dim);
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+/* ---------- Header / Nav ---------- */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.4rem clamp(1.2rem, 4vw, 3rem);
+  transition: background-color 0.4s var(--ease), padding 0.4s var(--ease), border-color 0.4s var(--ease);
+  border-bottom: 1px solid transparent;
+}
+
+.site-header.scrolled {
+  background-color: rgba(10, 10, 10, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Estado inicial (sin scroll): el header está sobre la foto del hero, así
+   que el logo y el menú van en negro para contrastar sobre la imagen clara.
+   Al hacer scroll aparece la banda oscura y vuelven al color claro. */
+.site-header:not(.scrolled) .logo,
+.site-header:not(.scrolled) .nav-list a {
+  color: #0a0a0a;
+}
+.site-header:not(.scrolled) .nav-list a::after {
+  background: #0a0a0a;
+}
+.site-header:not(.scrolled) .nav-list a:hover {
+  color: #0a0a0a;
+}
+/* Barras del botón hamburguesa (móvil) también en negro sobre la foto */
+.site-header:not(.scrolled) .nav-toggle span {
+  background: #0a0a0a;
+}
+
+.logo {
+  font-family: var(--serif);
+  /* Mismo tamaño que los títulos de sección (p. ej. "Nature"). */
+  font-size: var(--title-size);
+  line-height: 1;
+  letter-spacing: 0.08em;
+  font-weight: 400;
+  padding-left: 0.08em; /* compensa el letter-spacing final */
+}
+
+.nav-list {
+  display: flex;
+  gap: 2.2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-list a {
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+  position: relative;
+  transition: color 0.3s var(--ease);
+}
+
+.nav-list a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0;
+  height: 1px;
+  background: var(--fg);
+  transition: width 0.35s var(--ease);
+}
+
+.nav-list a:hover { color: var(--fg); }
+.nav-list a:hover::after { width: 100%; }
+
+/* Botón hamburguesa */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 32px;
+  height: 32px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+  z-index: 60;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 26px;
+  height: 1.5px;
+  background: var(--fg);
+  transition: transform 0.35s var(--ease), opacity 0.3s var(--ease);
+}
+
+.nav-toggle.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.nav-toggle.open span:nth-child(2) { opacity: 0; }
+.nav-toggle.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* ---------- Hero / Slideshow ---------- */
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+}
+
+.slideshow { position: absolute; inset: 0; }
+
+.slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 1.4s var(--ease), transform 7s linear;
+  will-change: opacity, transform;
+}
+
+.slide.is-active {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 1;
+}
+
+/* Oscurecido para legibilidad del texto */
+.slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 10, 10, 0.45) 0%,
+    rgba(10, 10, 10, 0.2) 40%,
+    rgba(10, 10, 10, 0.55) 100%
+  );
+}
+
+.slide-caption {
+  position: absolute;
+  bottom: 2rem;
+  right: clamp(1.2rem, 4vw, 3rem);
+  z-index: 3;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+.slide-caption span { color: var(--fg); }
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0 clamp(1.2rem, 7vw, 6rem);
+  pointer-events: none;
+}
+
+.hero-title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(3rem, 11vw, 8.5rem);
+  line-height: 0.98;
+  letter-spacing: 0.01em;
+  margin: 0;
+}
+
+.hero-sub {
+  margin: 1.2rem 0 0;
+  font-size: clamp(0.95rem, 2vw, 1.2rem);
+  letter-spacing: 0.08em;
+  color: var(--fg-dim);
+}
+
+/* Puntos indicadores */
+.slide-dots {
+  position: absolute;
+  bottom: 2rem;
+  left: clamp(1.2rem, 7vw, 6rem);
+  z-index: 4;
+  display: flex;
+  gap: 0.7rem;
+}
+
+.slide-dots button {
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  cursor: pointer;
+  transition: background 0.3s var(--ease), border-color 0.3s var(--ease), transform 0.3s var(--ease);
+}
+.slide-dots button:hover { background: rgba(255, 255, 255, 0.5); }
+.slide-dots button.active {
+  background: var(--fg);
+  border-color: var(--fg);
+  transform: scale(1.15);
+}
+
+/* Flechas de navegación del hero (prev/next), superpuestas a los lados. */
+.hero-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  background: rgba(10, 10, 10, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  color: var(--fg);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.75;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition: background 0.3s var(--ease), opacity 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+.hero-arrow:hover {
+  opacity: 1;
+  background: rgba(10, 10, 10, 0.7);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+.hero-arrow.prev { left: clamp(1rem, 3vw, 2.4rem); }
+.hero-arrow.next { right: clamp(1rem, 3vw, 2.4rem); }
+
+/* ---------- Secciones genéricas ---------- */
+.section {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: clamp(4.5rem, 10vw, 9rem) clamp(1.2rem, 4vw, 3rem);
+}
+
+.section-head {
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+  max-width: 640px;
+}
+
+/* ---------- Colecciones (rejilla de galerías) ---------- */
+/* 1 fila x 4 columnas, mismo tamaño y margen que las miniaturas de fotos. */
+.albums {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--grid-gap);
+}
+
+.album-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--bg-elev);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;   /* apaisada, como las fotos (antes era 1/1) */
+}
+
+.album-cover {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: grayscale(22%) brightness(0.78);
+  transform: scale(1) translateZ(0);
+  transform-origin: center;
+  will-change: transform;
+  backface-visibility: hidden;
+  transition: transform 0.9s var(--ease), filter 0.9s var(--ease);
+}
+/* Blur-up: mientras solo está el placeholder (LQIP), desenfoca un poco */
+.album-cover:not(.is-loaded) {
+  filter: grayscale(22%) brightness(0.78) blur(16px);
+  transform: scale(1.05);
+}
+.album-card:hover .album-cover,
+.album-card:focus-visible .album-cover {
+  transform: scale(1.06) translateZ(0);
+  filter: grayscale(0%) brightness(0.92);
+}
+
+/* Degradado para que el texto se lea sobre la foto */
+.album-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0) 55%);
+}
+
+.album-meta {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 1rem 1rem 0.9rem;
+}
+.album-title {
+  font-family: var(--serif);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+.album-count {
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+
+.album-card:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+
+.albums-empty {
+  color: var(--fg-dim);
+  grid-column: 1 / -1;
+  line-height: 1.8;
+}
+.albums-empty code {
+  background: var(--bg-elev);
+  padding: 0.1em 0.45em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+
+/* ---------- Galería ---------- */
+/* Botón "volver" de la vista de galería */
+.album-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: none;
+  border: 0;
+  color: var(--fg-dim);
+  font: inherit;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 0 0 1.8rem;
+  transition: color 0.3s var(--ease);
+}
+.album-back span { font-size: 1.3rem; line-height: 1; }
+.album-back:hover { color: var(--fg); }
+
+/* Paginador: la matriz ocupa TODO el ancho (igual que las colecciones)
+   y las flechas se superponen a los lados sin restarle espacio. */
+.gallery-pager {
+  position: relative;
+}
+
+.gallery-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 48px;
+  height: 48px;
+  background: rgba(10, 10, 10, 0.55);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--fg);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition: background 0.3s var(--ease), opacity 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+.gallery-arrow.prev { left: 0; transform: translate(-50%, -50%); }
+.gallery-arrow.next { right: 0; transform: translate(50%, -50%); }
+.gallery-arrow:hover { background: rgba(10, 10, 10, 0.8); }
+.gallery-arrow:disabled { opacity: 0.25; cursor: default; }
+.gallery-arrow:disabled:hover { background: rgba(10, 10, 10, 0.55); }
+
+/* Matriz de miniaturas: 2 filas x 4 columnas (mismo tamaño que las
+   portadas de colección). El contenedor .gallery es el "viewport":
+   recorta lo que se sale al deslizar entre páginas. */
+.gallery {
+  overflow: hidden;
+}
+
+/* El "track" aloja la página saliente y la entrante, una al lado de la
+   otra (cada una al 100% del viewport), y se desliza como un carrusel. */
+.gallery-track {
+  display: flex;
+  width: 200%;
+  align-items: start;      /* evita que una página corta se estire a la alta */
+  will-change: transform;
+  backface-visibility: hidden;   /* capa GPU estable: evita el tirón final */
+  -webkit-backface-visibility: hidden;
+}
+.gallery-track.is-sliding {
+  /* Más lento y con una fuerte desaceleración al final: arranca con algo
+     de empuje y llega "frenando" cuando las nuevas miniaturas casi están
+     en su sitio. */
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Cada página es la rejilla de miniaturas y ocupa justo el ancho del
+   viewport (la mitad del track de dos páginas). */
+.gallery-page {
+  flex: 0 0 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--grid-gap);
+  align-items: start;   /* cada foto conserva su alto; no se estira a la fila */
+}
+/* Cuando el track tiene dos páginas, cada una ocupa la mitad del track. */
+.gallery-track .gallery-page { flex-basis: 50%; }
+
+.gallery-item {
+  position: relative;
+  margin: 0;                   /* <figure> trae margen por defecto del navegador */
+  overflow: hidden;
+  cursor: pointer;
+  background-color: var(--bg-elev);
+  background-size: cover;      /* el placeholder LQIP va de fondo */
+  background-position: center;
+  /* Sin recorte cuadrado: el ancho lo fija la columna de la rejilla y el
+     alto lo marca la propia foto (proporción original). */
+}
+
+.gallery-item .thumb-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  opacity: 0;
+  transform: scale(1.02) translateZ(0);
+  transform-origin: center;
+  will-change: transform;
+  backface-visibility: hidden;
+  filter: grayscale(16%) brightness(0.92);
+  transition: opacity 0.5s var(--ease), transform 0.9s var(--ease),
+              filter 0.9s var(--ease);
+}
+.gallery-item .thumb-img.is-loaded { opacity: 1; transform: scale(1) translateZ(0); }
+
+.gallery-item:hover .thumb-img,
+.gallery-item:focus-visible .thumb-img {
+  transform: scale(1.06) translateZ(0);
+  filter: grayscale(0%) brightness(1);
+}
+
+/* Aparición al hacer scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ---------- Contacto ---------- */
+/* Separación amplia respecto a Colecciones para que ambas secciones no
+   quepan a la vez en pantalla (Contacto "entra" tras hacer scroll). */
+.about-section {
+  margin-top: clamp(8rem, 22vh, 18rem);
+}
+
+.about-grid {
+  display: grid;
+  /* 1ª columna = ancho de una celda en una rejilla de 4 columnas,
+     igual que una portada de colección / miniatura. */
+  grid-template-columns: calc((100% - 3 * var(--grid-gap)) / 4) 1fr;
+  gap: clamp(1.8rem, 4vw, 3rem);
+  align-items: center;
+}
+
+.about-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-size: cover;
+  background-position: center;
+  filter: grayscale(15%);
+}
+
+.about-text p {
+  color: var(--fg-dim);
+  margin: 0 0 1.2rem;
+  max-width: 52ch;
+}
+
+/* Instagram y email bajo el texto de "Sobre mí" */
+.about-contact {
+  margin: 1.6rem 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+.about-contact a {
+  position: relative;
+  font-size: 1rem;
+  letter-spacing: 0.14em;
+  text-transform: lowercase;
+  color: var(--fg-dim);
+  transition: color 0.3s var(--ease);
+}
+.about-contact a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 1px;
+  background: var(--fg);
+  transition: width 0.35s var(--ease);
+}
+.about-contact a:hover { color: var(--fg); }
+.about-contact a:hover::after { width: 100%; }
+
+.about-stats {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 2.2rem 0 0;
+}
+.about-stats li { display: flex; flex-direction: column; }
+.about-stats strong {
+  font-family: var(--serif);
+  font-size: 2.4rem;
+  font-weight: 400;
+  line-height: 1;
+}
+.about-stats span {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+  margin-top: 0.4rem;
+}
+
+/* ---------- Contacto ---------- */
+.contact-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.6rem;
+  max-width: 720px;
+}
+
+.field { display: flex; flex-direction: column; }
+.field-full { grid-column: 1 / -1; }
+
+.field label {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+  margin-bottom: 0.6rem;
+}
+
+.field input,
+.field textarea {
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  color: var(--fg);
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: 2px;
+  transition: border-color 0.3s var(--ease), background 0.3s var(--ease);
+  resize: vertical;
+}
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--fg-dim);
+  background: var(--bg-elev);
+}
+
+.btn {
+  grid-column: 1 / -1;
+  justify-self: start;
+  background: var(--fg);
+  color: #000;
+  border: 1px solid var(--fg);
+  font-family: inherit;
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.95rem 2.4rem;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background 0.3s var(--ease), color 0.3s var(--ease);
+}
+.btn:hover { background: transparent; color: var(--fg); }
+
+.form-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--fg-dim);
+  min-height: 1.2em;
+}
+
+.socials {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.socials a {
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+  transition: color 0.3s var(--ease);
+}
+.socials a:hover { color: var(--fg); }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--fg-faint);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+}
+.site-footer .socials { margin-bottom: 1.4rem; }
+
+/* ---------- Lightbox ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(5, 5, 5, 0.96);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s var(--ease), visibility 0.4s var(--ease);
+}
+.lightbox.open { opacity: 1; visibility: visible; }
+
+.lightbox-img {
+  max-width: 86vw;
+  max-height: 82vh;
+  object-fit: contain;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+
+/* Indicador de carga: aparece mientras la foto grande se descarga */
+.lightbox-spinner {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-top-color: rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  animation: lbSpin 0.8s linear infinite;
+  transition: opacity 0.3s var(--ease);
+}
+.lightbox.is-loading .lightbox-spinner { opacity: 1; }
+.lightbox.is-loading .lightbox-img { opacity: 0.35; }
+@keyframes lbSpin { to { transform: rotate(360deg); } }
+
+/* Micro-zoom + fundido al aparecer la primera foto (apertura del visor). */
+.lightbox-img.is-entering {
+  animation: lbPhotoIn 0.55s var(--ease);
+}
+@keyframes lbPhotoIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Transición al cambiar de foto con las flechas prev/next: la saliente
+   se desliza y se desvanece hacia un lado, y la entrante llega desde el
+   lado contrario. La dirección la marca el JS con .slide-next / .slide-prev. */
+.lightbox-img.is-leaving-next {
+  animation: lbSlideOutLeft 0.32s var(--ease) forwards;
+}
+.lightbox-img.is-leaving-prev {
+  animation: lbSlideOutRight 0.32s var(--ease) forwards;
+}
+.lightbox-img.is-entering-next {
+  animation: lbSlideInRight 0.4s var(--ease);
+}
+.lightbox-img.is-entering-prev {
+  animation: lbSlideInLeft 0.4s var(--ease);
+}
+@keyframes lbSlideOutLeft {
+  from { opacity: 1; transform: translateX(0) scale(1); }
+  to   { opacity: 0; transform: translateX(-6%) scale(0.98); }
+}
+@keyframes lbSlideOutRight {
+  from { opacity: 1; transform: translateX(0) scale(1); }
+  to   { opacity: 0; transform: translateX(6%) scale(0.98); }
+}
+@keyframes lbSlideInRight {
+  from { opacity: 0; transform: translateX(6%) scale(0.98); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+@keyframes lbSlideInLeft {
+  from { opacity: 0; transform: translateX(-6%) scale(0.98); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+.lightbox-caption {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 1.4rem;
+  right: 1.8rem;
+  background: none;
+  border: 0;
+  color: var(--fg);
+  font-size: 2.4rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: opacity 0.3s var(--ease);
+}
+.lightbox-close:hover { opacity: 1; }
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: 0;
+  color: var(--fg);
+  font-size: 3rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.6;
+  padding: 1rem;
+  transition: opacity 0.3s var(--ease);
+}
+.lightbox-nav:hover { opacity: 1; }
+.lightbox-nav.prev { left: 1rem; }
+.lightbox-nav.next { right: 1rem; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .nav-toggle { display: flex; }
+
+  .nav-list {
+    position: fixed;
+    inset: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.4rem;
+    background: rgba(10, 10, 10, 0.97);
+    backdrop-filter: blur(10px);
+    transform: translateY(-100%);
+    transition: transform 0.5s var(--ease);
+  }
+  .nav-list.open { transform: translateY(0); }
+  .nav-list a { font-size: 1.1rem; }
+
+  .about-grid { grid-template-columns: 1fr; justify-items: start; }
+  .about-photo { width: clamp(140px, 32vw, 200px); }
+  /* Colecciones y fotos siempre con el mismo nº de columnas */
+  .albums,
+  .gallery-page { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 520px) {
+  .albums,
+  .gallery-page { grid-template-columns: repeat(2, 1fr); }
+  .album-title { font-size: 1.4rem; }
+  .gallery-arrow { width: 40px; height: 40px; font-size: 1.3rem; }
+  .gallery-pager { gap: 0.4rem; }
+  .slide-dots { left: 1.2rem; }
+  .slide-caption { display: none; }
+}
+
+/* Fondo neutro cuando aún no hay fotos */
+.slide-empty {
+  opacity: 1;
+  background: linear-gradient(135deg, #1a1a1a, #0a0a0a);
+}
+
+/* ---------- Accesibilidad: foco visible por teclado ---------- */
+:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+/* No mostramos el anillo al hacer clic con ratón, solo con teclado */
+:focus:not(:focus-visible) { outline: none; }
+
+/* Enlace "saltar al contenido" (visible solo al tabular) */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 200;
+  background: var(--fg);
+  color: #000;
+  padding: 0.6rem 1rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: top 0.25s var(--ease);
+}
+.skip-link:focus { top: 1rem; }
+
+/* Respeta la preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition-duration: 0.01ms !important; }
+  html { scroll-behavior: auto; }
+  .slide { transform: none; }
+}

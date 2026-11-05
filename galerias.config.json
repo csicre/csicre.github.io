@@ -1,0 +1,10 @@
+{
+  "_comentario": "OPCIONAL. El título de cada galería es el nombre de su carpeta en assets/originales/. Por 'slug' (nombre de carpeta en minúsculas y con guiones) puedes añadir: 'portada' (nombre del archivo SIN extensión que saldrá en grande: portada de la colección y diapositiva del hero), 'subtitulo' y 'pies' (una descripción por foto, en el orden de los archivos, usada como texto alternativo para SEO). 'orden' (abajo) fija el orden de las colecciones. Tras editar: npm run build (o node scripts/build-galerias.js).",
+  "orden": ["animal", "natural", "human", "artificial"],
+  "galerias": {
+    "animal": { "portada": "_MG_1675", "subtitulo": "", "pies": [] },
+    "natural": { "portada": "_MG_1809", "subtitulo": "", "pies": [] },
+    "human": { "portada": "_MG_7518", "subtitulo": "", "pies": [] },
+    "artificial": { "portada": "_MG_6544", "subtitulo": "", "pies": [] }
+  }
+}

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Carlos Sicre — portafolio de fotografía. Si miras con atención, verás cosas que nunca habías visto." />
+  <meta name="author" content="Carlos Sicre" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Cambia esta URL por la de tu sitio publicado -->
+  <link rel="canonical" href="https://USUARIO.github.io/" />
+
+  <title>Carlos Sicre — Fotografía</title>
+
+  <!-- Favicon -->
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <!-- Open Graph / redes sociales -->
+  <meta property="og:site_name" content="Carlos Sicre" />
+  <meta property="og:title" content="Carlos Sicre — Fotografía" />
+  <meta property="og:description" content="Si miras con atención, verás cosas que nunca habías visto." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://USUARIO.github.io/" />
+  <meta property="og:image" content="https://USUARIO.github.io/assets/img/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Carlos Sicre — Fotografía" />
+  <meta name="twitter:description" content="Si miras con atención, verás cosas que nunca habías visto." />
+  <meta name="twitter:image" content="https://USUARIO.github.io/assets/img/og-image.jpg" />
+
+  <!-- Fuentes locales (self-hosted): sin peticiones a terceros -->
+  <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <a href="#galeria" class="skip-link">Saltar a las colecciones</a>
+
+  <!-- Barra de navegación -->
+  <header class="site-header" id="siteHeader">
+    <a href="#inicio" class="logo">Carlos Sicre</a>
+    <nav class="nav" aria-label="Navegación principal">
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-list" id="navList">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#galeria">Colecciones</a></li>
+        <li><a href="#sobre">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero: slideshow a pantalla completa (una diapositiva por galería) -->
+  <section class="hero" id="inicio" aria-label="Presentación">
+    <div class="slideshow" id="slideshow">
+      <!-- Las diapositivas se generan con JS: la portada de cada galería -->
+    </div>
+
+    <!-- Flechas para cambiar de portada -->
+    <button class="hero-arrow prev" id="heroPrev" type="button" aria-label="Portada anterior">&#8249;</button>
+    <button class="hero-arrow next" id="heroNext" type="button" aria-label="Portada siguiente">&#8250;</button>
+
+    <!-- Indicadores (puntos) para cambiar de portada -->
+    <div class="slide-dots" id="slideDots" role="tablist" aria-label="Seleccionar foto"></div>
+  </section>
+
+  <!-- Galerías (álbumes) -->
+  <section class="section gallery-section" id="galeria">
+    <!-- Vista 1: rejilla de álbumes -->
+    <div id="albumsView">
+      <div class="section-head">
+        <h2 class="section-title">Colecciones</h2>
+      </div>
+      <div class="albums" id="albums">
+        <!-- Las portadas de galería se generan con JS -->
+      </div>
+    </div>
+
+    <!-- Vista 2: una galería abierta (matriz de miniaturas) -->
+    <div id="albumDetail" hidden>
+      <div class="section-head">
+        <h2 class="section-title" id="albumTitle"></h2>
+        <p class="section-desc" id="albumSubtitle"></p>
+      </div>
+      <div class="gallery-pager">
+        <button class="gallery-arrow prev" id="galleryPrev" type="button" aria-label="Fotos anteriores">&#8249;</button>
+        <div class="gallery" id="gallery" aria-live="polite">
+          <!-- Las miniaturas de la página actual se generan con JS -->
+        </div>
+        <button class="gallery-arrow next" id="galleryNext" type="button" aria-label="Más fotos">&#8250;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section class="section about-section" id="sobre">
+    <div class="about-grid">
+      <div class="about-photo" style="background-image:url('assets/img/portrait.webp')" role="img" aria-label="Retrato de Carlos Sicre"></div>
+      <div class="about-text">
+        <p>Si miras con atención, verás cosas que nunca habías visto.</p>
+        <p class="about-contact">
+          <a href="https://instagram.com/carlos.sicre" target="_blank" rel="noopener noreferrer">@carlos.sicre</a>
+          <a href="mailto:sicre.carlos@gmail.com">sicre.carlos@gmail.com</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Carlos Sicre.</p>
+  </footer>
+
+  <!-- Visor a pantalla completa -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Imagen ampliada">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar">&times;</button>
+    <button class="lightbox-nav prev" id="lightboxPrev" aria-label="Anterior">&#8249;</button>
+    <span class="lightbox-spinner" aria-hidden="true"></span>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+    <button class="lightbox-nav next" id="lightboxNext" aria-label="Siguiente">&#8250;</button>
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+  </div>
+
+  <script src="assets/js/galerias.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
