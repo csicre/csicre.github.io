@@ -2,7 +2,7 @@
 <!-- Cambia USUARIO.github.io por la URL de tu sitio publicado -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://USUARIO.github.io/</loc>
+    <loc>https://www.carlossicre.es/</loc>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
