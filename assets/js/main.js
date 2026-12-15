@@ -577,23 +577,25 @@
       return;
     }
 
-    // Cambio con flechas: anima la salida de la foto actual y, cuando la
-    // nueva está lista, la hace entrar desde el lado contrario.
-    var leaving = dir === "next" ? "is-leaving-next" : "is-leaving-prev";
-    clearLightboxAnim();
-    void lb.img.offsetWidth;
-    lb.img.classList.add(leaving);
-
-    var ready = false;
-    var outDone = false;
-    var swap = function () {
-      if (!ready || !outDone) return;
-      show();
+    // Cambio con flechas: CROSSFADE real. Clonamos la foto actual como una
+    // capa "saliente" superpuesta que se desvanece, mientras la nueva foto
+    // entra por debajo. Así ambas coexisten durante la transición (sin salto).
+    var ghost = lb.img.cloneNode(false);
+    ghost.classList.add("lightbox-ghost");
+    ghost.classList.add(dir === "next" ? "is-leaving-next" : "is-leaving-prev");
+    ghost.removeAttribute("id");
+    if (lb.img.parentNode) lb.img.parentNode.insertBefore(ghost, lb.img.nextSibling);
+    // Retira el clon al terminar su animación (o por red de seguridad).
+    var removeGhost = function () {
+      if (ghost && ghost.parentNode) ghost.parentNode.removeChild(ghost);
+      ghost = null;
     };
-    // La animación de salida dura ~0.32s; esperamos a que acabe (o a su
-    // red de seguridad) para no cortarla de golpe.
-    window.setTimeout(function () { outDone = true; swap(); }, 320);
-    loadThen(function () { ready = true; swap(); });
+    ghost.addEventListener("animationend", removeGhost);
+    window.setTimeout(removeGhost, 1400);
+
+    // La nueva foto entra en cuanto esté lista (en paralelo con el fundido
+    // de salida del clon), logrando el cruce.
+    loadThen(show);
   }
 
   // Precarga la foto siguiente y la anterior de la galería actual

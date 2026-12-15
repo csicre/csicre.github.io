@@ -209,7 +209,7 @@ a { color: inherit; text-decoration: none; }
   background-position: center;
   opacity: 0;
   transform: scale(1.06);
-  transition: opacity 1.4s var(--ease), transform 7s linear;
+  transition: opacity 1.8s var(--ease), transform 7s linear;
   will-change: opacity, transform;
 }
 
@@ -749,6 +749,10 @@ a { color: inherit; text-decoration: none; }
 .lightbox.open { opacity: 1; visibility: visible; }
 
 .lightbox-img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   max-width: 86vw;
   max-height: 82vh;
   object-fit: contain;
@@ -777,40 +781,71 @@ a { color: inherit; text-decoration: none; }
   animation: lbPhotoIn 0.55s var(--ease);
 }
 @keyframes lbPhotoIn {
-  from { opacity: 0; transform: scale(0.98); }
-  to   { opacity: 1; transform: scale(1); }
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.98); }
+  to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 }
 
-/* Transición al cambiar de foto con las flechas prev/next: la saliente
-   se desliza y se desvanece hacia un lado, y la entrante llega desde el
-   lado contrario. La dirección la marca el JS con .slide-next / .slide-prev. */
+/* Transición al cambiar de foto con las flechas prev/next: crossfade real.
+   El clon de la foto saliente (.lightbox-ghost) se desvanece superpuesto,
+   mientras la foto entrante aparece por debajo. Ambas coexisten = sin salto.
+   La dirección la marca el JS con is-leaving/is-entering + next/prev. */
+.lightbox-ghost {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  pointer-events: none;
+}
+.lightbox-img.is-entering-next,
+.lightbox-img.is-entering-prev,
+.lightbox-img.is-leaving-next,
+.lightbox-img.is-leaving-prev {
+  will-change: opacity, transform;
+}
 .lightbox-img.is-leaving-next {
-  animation: lbSlideOutLeft 0.32s var(--ease) forwards;
+  animation: lbSlideOutLeft 1.2s var(--ease) forwards;
 }
 .lightbox-img.is-leaving-prev {
-  animation: lbSlideOutRight 0.32s var(--ease) forwards;
+  animation: lbSlideOutRight 1.2s var(--ease) forwards;
 }
 .lightbox-img.is-entering-next {
-  animation: lbSlideInRight 0.4s var(--ease);
+  animation: lbSlideInRight 1.2s var(--ease);
 }
 .lightbox-img.is-entering-prev {
-  animation: lbSlideInLeft 0.4s var(--ease);
+  animation: lbSlideInLeft 1.2s var(--ease);
+}
+/* El clon saliente conserva el centrado absoluto en su transform. */
+.lightbox-ghost.is-leaving-next {
+  animation: lbGhostOutLeft 1.2s var(--ease) forwards;
+}
+.lightbox-ghost.is-leaving-prev {
+  animation: lbGhostOutRight 1.2s var(--ease) forwards;
 }
 @keyframes lbSlideOutLeft {
-  from { opacity: 1; transform: translateX(0) scale(1); }
-  to   { opacity: 0; transform: translateX(-6%) scale(0.98); }
+  from { opacity: 1; }
+  to   { opacity: 0; }
 }
 @keyframes lbSlideOutRight {
-  from { opacity: 1; transform: translateX(0) scale(1); }
-  to   { opacity: 0; transform: translateX(6%) scale(0.98); }
+  from { opacity: 1; }
+  to   { opacity: 0; }
 }
 @keyframes lbSlideInRight {
-  from { opacity: 0; transform: translateX(6%) scale(0.98); }
-  to   { opacity: 1; transform: translateX(0) scale(1); }
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
 @keyframes lbSlideInLeft {
-  from { opacity: 0; transform: translateX(-6%) scale(0.98); }
-  to   { opacity: 1; transform: translateX(0) scale(1); }
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+/* Versiones para el clon: conservan el translate(-50%,-50%) de centrado. */
+@keyframes lbGhostOutLeft {
+  from { opacity: 1; transform: translate(-50%, -50%); }
+  to   { opacity: 0; transform: translate(-50%, -50%); }
+}
+@keyframes lbGhostOutRight {
+  from { opacity: 1; transform: translate(-50%, -50%); }
+  to   { opacity: 0; transform: translate(-50%, -50%); }
 }
 
 .lightbox-caption {
