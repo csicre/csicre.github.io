@@ -1,6 +1,6 @@
 /* ARCHIVO GENERADO automáticamente por scripts/build-galerias.js
    No lo edites a mano: vuelve a ejecutar 'npm run build' tras añadir fotos.
-   Última generación: 2026-10-27T13:17:18.675Z */
+   Última generación: 2026-12-15T09:11:10.073Z */
 window.GALERIAS = [
   {
     "slug": "animal",
@@ -107,10 +107,34 @@ window.GALERIAS = [
         "h": 667
       },
       {
+        "src": "assets/img/natural/_MG_2714.webp",
+        "thumb": "assets/img/natural/_MG_2714.thumb.webp",
+        "lqip": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAABQAwCdASoYABAALtGIxGIkLCwsDADQSygE6AHlQpn9yFbSQAD90kYBYf50kNtFlAjCbEonEpAAAA==",
+        "alt": "Natural — foto 2",
+        "w": 1000,
+        "h": 667
+      },
+      {
+        "src": "assets/img/natural/_MG_2807.webp",
+        "thumb": "assets/img/natural/_MG_2807.thumb.webp",
+        "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQBACdASoYABAAPxFyslAsJqSisAgBgCIJQAAkK3ssNjY7NTK4jmEkAAD+5yhKnelcXMwLrFyXVK2wbHRoFuSO2mgH/wbI2XYPCuAUwQNYyTXTDHf4pKyHAAA=",
+        "alt": "Natural — foto 3",
+        "w": 1000,
+        "h": 667
+      },
+      {
+        "src": "assets/img/natural/_MG_2972.webp",
+        "thumb": "assets/img/natural/_MG_2972.thumb.webp",
+        "lqip": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAQBACdASoYABAAPxFysFAsJqSisAgBgCIJbACdACPorCkUo4uQ4/h1YAD8f4rRm2BpZi23KYAjMjnNsZ5sQSY6uyBglGNmcuQ/5911njkZNuNiV24gIA2BxVogwz4WuVlXwz4Uk0Q5V2hWjKkTIckX6W/v5hv7ceCEG1yZ02fB6Pk7+POjwFfBAKgxz4AA",
+        "alt": "Natural — foto 4",
+        "w": 1000,
+        "h": 667
+      },
+      {
         "src": "assets/img/natural/_MG_5937.webp",
         "thumb": "assets/img/natural/_MG_5937.thumb.webp",
         "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADQAwCdASoYABAAPxFysFAsJqSisAgBgCIJZQCsAB7GnnSS4MiiQAAA/ieDWP+6e/S3ir+XoVEE6sHrbQ2mcc+zoGdjGtDn+YguCXjqn9vM3rkriUBHhhqAfO4EHFxgQBtuLx8dQUGG7X5p7WyAAA==",
-        "alt": "Natural — foto 2",
+        "alt": "Natural — foto 5",
         "w": 1000,
         "h": 667
       },
@@ -118,7 +142,7 @@ window.GALERIAS = [
         "src": "assets/img/natural/foto-2.webp",
         "thumb": "assets/img/natural/foto-2.thumb.webp",
         "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAACwAwCdASoYABAAPxFysVCsJqSisAgBgCIJZQC7ABF4h7MVUHT0AAD+jwln2ieRODfMJLmwLP1ez3HNKVOzEXUdOP/pSqp/kK/vbPTDAeWN8aqYVPQJZr4RiD6DY+cZ4AA=",
-        "alt": "Natural — foto 3",
+        "alt": "Natural — foto 6",
         "w": 1000,
         "h": 667
       },
@@ -126,7 +150,7 @@ window.GALERIAS = [
         "src": "assets/img/natural/foto-3.webp",
         "thumb": "assets/img/natural/foto-3.thumb.webp",
         "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADwAwCdASoYABAAPxFwsFAsJiSisAgBgCIJaACdMoADTiFfzDhv2/90AP6vbhZSt0oocqcog7sFobWCsEwFeBbvXdMzlG7YjdoyLsJFbK1O42JznKTo7A9BNPOXMvvjDGOwfXfwAAA=",
-        "alt": "Natural — foto 4",
+        "alt": "Natural — foto 7",
         "w": 1000,
         "h": 667
       },
@@ -134,7 +158,7 @@ window.GALERIAS = [
         "src": "assets/img/natural/foto-4.webp",
         "thumb": "assets/img/natural/foto-4.thumb.webp",
         "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAABQBACdASoYABAAPxFysVCsJqSisAgBgCIJZQCsIKo4ZB36yWMrSOI+5D/IAP7nHZVoN8wBeJrnKR7EQnv12ck8g12oZKKE6Ca3Z656pY/8y6hZsD8GaWQn23974MJeu6lRVlLd1saPB1Hw/6yiINpInb0vKOJ+AAA=",
-        "alt": "Natural — foto 5",
+        "alt": "Natural — foto 8",
         "w": 1000,
         "h": 667
       },
@@ -142,7 +166,7 @@ window.GALERIAS = [
         "src": "assets/img/natural/foto-5.webp",
         "thumb": "assets/img/natural/foto-5.thumb.webp",
         "lqip": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAABQAwCdASoYABAAPxFysFAsJqSisAgBgCIJZQCsACzbXND0AAD+1CmxpsfzSti5o/oxTxaaQlIBpsZ6UjiH9ATGmWbkf56cHnw0s5iXh3L556FPFm+8AAAA",
-        "alt": "Natural — foto 6",
+        "alt": "Natural — foto 9",
         "w": 1000,
         "h": 666
       },
@@ -150,7 +174,7 @@ window.GALERIAS = [
         "src": "assets/img/natural/foto-6.webp",
         "thumb": "assets/img/natural/foto-6.thumb.webp",
         "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAABQAwCdASoYABAAPxF0sVAsJySisAgBgCIJQBOgARXt7z09wAD8cjJGBAGi4QGLw+ETUEOWJq3HyGnnoq01AOJS+PpjF2nwcfhe8PCKPNHqHqP8HJDIkODVgAA=",
-        "alt": "Natural — foto 7",
+        "alt": "Natural — foto 10",
         "w": 1000,
         "h": 667
       },
@@ -158,7 +182,7 @@ window.GALERIAS = [
         "src": "assets/img/natural/foto-7.webp",
         "thumb": "assets/img/natural/foto-7.thumb.webp",
         "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAQBACdASoYABAAPxFysFAsJqSisAgBgCIJYwC7ACPpyOeTnNcu4z5sAAD7aUDLt9Rd87x1QDjJYb9XJQmJR5tB9Z28V9c0DEgPSGMYODvYf5/RonmcR0PeM9uNzNVucojfOPXvOcDqGmVYM9loCoodpJIb/1A0z1U4AA==",
-        "alt": "Natural — foto 8",
+        "alt": "Natural — foto 11",
         "w": 1000,
         "h": 667
       },
@@ -166,7 +190,7 @@ window.GALERIAS = [
         "src": "assets/img/natural/foto-8.webp",
         "thumb": "assets/img/natural/foto-8.thumb.webp",
         "lqip": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAwCdASoYABAAPxFysFAsJqSisAgBgCIJZACdMoR8eBojqdBoSroAAPyMiQaGeNqPeuM8bCqDNECM/rvCAu74qZSK04pKPBFcOt9KKMXyXfAA",
-        "alt": "Natural — foto 9",
+        "alt": "Natural — foto 12",
         "w": 1000,
         "h": 667
       },
@@ -174,7 +198,7 @@ window.GALERIAS = [
         "src": "assets/img/natural/foto-9.webp",
         "thumb": "assets/img/natural/foto-9.thumb.webp",
         "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAABwBACdASoYABAAPxFysFAsJqSisAgBgCIJQBOilAOn/AgLyKYqf7hzabLwAAD8j3v1cS0iXK4G/rhiIVzdtLLG6AQVNH8gltgCmA/qkzOosyhoq7D2jon2ENAv/u2DcsSqEALs+pujPrWEU6+0hbY+w4XiY17YOsPnm/V3gpMVXrXvezUAAA==",
-        "alt": "Natural — foto 10",
+        "alt": "Natural — foto 13",
         "w": 1000,
         "h": 667
       },
@@ -182,7 +206,7 @@ window.GALERIAS = [
         "src": "assets/img/natural/IMG_4757.webp",
         "thumb": "assets/img/natural/IMG_4757.thumb.webp",
         "lqip": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAwCdASoYABAAPxFysFAsJqSisAgBgCIJQAALfPm5xFbn8Lu/zSPAAP7aUeSSh5VegDfzTtDv3Jyf9tpMfksOF5c1dq3PmhkZ3SKlafoAAA==",
-        "alt": "Natural — foto 11",
+        "alt": "Natural — foto 14",
         "w": 1000,
         "h": 667
       },
@@ -190,7 +214,7 @@ window.GALERIAS = [
         "src": "assets/img/natural/Java-161 of 355-9967.webp",
         "thumb": "assets/img/natural/Java-161 of 355-9967.thumb.webp",
         "lqip": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACQAwCdASoYABAAPxF0tFEsJqUisAgBgCIJZwAAW9mNCxm2bPsAAP7eqnEX78FqIu5JfvVMQ7rATm3zKZPBj1aJpc4JQgAA",
-        "alt": "Natural — foto 12",
+        "alt": "Natural — foto 15",
         "w": 1000,
         "h": 667
       }
