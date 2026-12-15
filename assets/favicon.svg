@@ -1,6 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <rect width="64" height="64" rx="12" fill="#0a0a0a"/>
-  <text x="32" y="34" fill="#f2f2f0" font-family="Georgia, 'Times New Roman', serif"
-        font-size="26" font-weight="500" letter-spacing="1" text-anchor="middle"
-        dominant-baseline="central">CS</text>
+  <g fill="none" stroke="#f2f2f0" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- C -->
+    <path d="M30.2 24.3 A12 12 0 1 0 30.2 39.7"/>
+    <!-- S -->
+    <path d="M52 25 C50 22 47 21 44 21 C39 21 36.5 23.5 36.5 26.5 C36.5 30 40 31 44 32 C48 33 51.5 34 51.5 37.5 C51.5 40.5 48.5 43 44 43 C40.5 43 37.5 42 36 39"/>
+  </g>
 </svg>
