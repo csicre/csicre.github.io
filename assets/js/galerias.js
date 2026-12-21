@@ -1,6 +1,6 @@
 /* ARCHIVO GENERADO automáticamente por scripts/build-galerias.js
    No lo edites a mano: vuelve a ejecutar 'npm run build' tras añadir fotos.
-   Última generación: 2026-12-21T08:42:30.348Z */
+   Última generación: 2026-12-21T09:10:50.497Z */
 window.GALERIAS = [
   {
     "slug": "animal",
@@ -403,6 +403,35 @@ window.GALERIAS = [
         "alt": "Artificial — foto 14",
         "w": 1000,
         "h": 667
+      }
+    ]
+  },
+  {
+    "slug": "timelapse",
+    "titulo": "Timelapse",
+    "subtitulo": "",
+    "portada": "assets/img/timelapse/acacia.thumb.webp",
+    "portadaLqip": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAwBACdASoOABgAPxFysFAsJqSisAgBgCIJQBOmUAS2YnJgFJCFGGX/BSAA/pRI43IaP/yafZGlbKWIOxKLj6Vu7326Z7TG3tLbBV+4V2VDRkPUgL64KOjX02AQCSK5MXHKTPoeestcGtA6MuSavufAYtJ2RB+ttPToyjuIPmy2L0XTi+TCdrerPk5xAAAA",
+    "fotos": [
+      {
+        "src": "assets/img/timelapse/acacia.webp",
+        "thumb": "assets/img/timelapse/acacia.thumb.webp",
+        "lqip": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAwBACdASoOABgAPxFysFAsJqSisAgBgCIJQBOmUAS2YnJgFJCFGGX/BSAA/pRI43IaP/yafZGlbKWIOxKLj6Vu7326Z7TG3tLbBV+4V2VDRkPUgL64KOjX02AQCSK5MXHKTPoeestcGtA6MuSavufAYtJ2RB+ttPToyjuIPmy2L0XTi+TCdrerPk5xAAAA",
+        "alt": "Timelapse — vídeo 1",
+        "tipo": "video",
+        "video": "assets/video/timelapse/acacia.mp4",
+        "w": 563,
+        "h": 1000
+      },
+      {
+        "src": "assets/img/timelapse/gilbo.webp",
+        "thumb": "assets/img/timelapse/gilbo.thumb.webp",
+        "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADwAwCdASoOABgAPxFysFAsJqSisAgBgCIJYwDKABtZ6NLLRSQwIgjYAPoDuTMVGgLJSBgMp8MLV5NPIlUqyxS4K5bZpsoh996W4ULihuVcfmshfpRZLAPD/CcWGUiq2n62zPz5VTtyQIME+eAAAA==",
+        "alt": "Timelapse — vídeo 2",
+        "tipo": "video",
+        "video": "assets/video/timelapse/gilbo.mp4",
+        "w": 563,
+        "h": 1000
       }
     ]
   }

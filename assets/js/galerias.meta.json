@@ -252,5 +252,23 @@
         "h": 667
       }
     ]
+  },
+  {
+    "slug": "timelapse",
+    "titulo": "Timelapse",
+    "fotos": [
+      {
+        "base": "acacia",
+        "w": 563,
+        "h": 1000,
+        "tipo": "video"
+      },
+      {
+        "base": "gilbo",
+        "w": 563,
+        "h": 1000,
+        "tipo": "video"
+      }
+    ]
   }
 ]
