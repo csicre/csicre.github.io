@@ -1,6 +1,6 @@
 /* ARCHIVO GENERADO automáticamente por scripts/build-galerias.js
    No lo edites a mano: vuelve a ejecutar 'npm run build' tras añadir fotos.
-   Última generación: 2026-12-21T09:10:50.497Z */
+   Última generación: 2026-12-21T09:33:59.174Z */
 window.GALERIAS = [
   {
     "slug": "animal",
@@ -430,6 +430,16 @@ window.GALERIAS = [
         "alt": "Timelapse — vídeo 2",
         "tipo": "video",
         "video": "assets/video/timelapse/gilbo.mp4",
+        "w": 563,
+        "h": 1000
+      },
+      {
+        "src": "assets/img/timelapse/tabernas.webp",
+        "thumb": "assets/img/timelapse/tabernas.thumb.webp",
+        "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACwAwCdASoOABgAPxFysFAsJqSisAgBgCIJYwDImAmtXR5wMSV4AABhQIzstm6OEJn6bTTDHCdGAlu++875z6DBVFOf8W1oQCPDpp6QWEHo1UCpyAEONLvV35IAAA==",
+        "alt": "Timelapse — vídeo 3",
+        "tipo": "video",
+        "video": "assets/video/timelapse/tabernas.mp4",
         "w": 563,
         "h": 1000
       }
