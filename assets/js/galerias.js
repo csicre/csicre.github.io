@@ -1,6 +1,6 @@
 /* ARCHIVO GENERADO automáticamente por scripts/build-galerias.js
    No lo edites a mano: vuelve a ejecutar 'npm run build' tras añadir fotos.
-   Última generación: 2026-12-21T08:18:52.027Z */
+   Última generación: 2026-12-21T08:35:31.551Z */
 window.GALERIAS = [
   {
     "slug": "animal",
@@ -212,18 +212,26 @@ window.GALERIAS = [
     "portadaLqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAABwBACdASoYABAAPxFysFAsJqSisAgBgCIJbACdMoO4AAiX3Z+801JNQTYUAAD9rCmxP3VjwwpBRzN5NouPWgHx2ySOiLdWxTuRhUpPkVp5LdxaleRwEJGBR3oHmJrirNM3qSgk0j2EoSO6U4vIkKIgVx4gAAAA",
     "fotos": [
       {
-        "src": "assets/img/human/_MG_2306m.webp",
-        "thumb": "assets/img/human/_MG_2306m.thumb.webp",
-        "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADQAwCdASoYABAAPxFysFAsJqSisAgBgCIJQBhQAtassliu8YdCSWAA/p/aHf9fbTEdAYYiWFLsi/trZDxiA7EuwJx+6OsCP38xDTkEQPcNW+iu5+QhlsKkAQMBbKb+znr8b2n8vPX26rESaG5v+if+tlOXVT7OwQtFQAAA",
+        "src": "assets/img/human/Java-139 of 355-9921almu2.webp",
+        "thumb": "assets/img/human/Java-139 of 355-9921almu2.thumb.webp",
+        "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAABQBACdASoYABAAPxFysFAsJqSisAgBgCIJbAC7MoRgAAwj+0axVyz7NwgAAP7YzsSQT3mvfBRXYmVsQB0EWi8VNQ07ZAoKaV89/k70XvadpamPePtI1JGSUvAs5y1qZoedLCIyJumB3iBoeAeJ9gAA",
         "alt": "Human — foto 1",
         "w": 1000,
         "h": 667
       },
       {
-        "src": "assets/img/human/_MG_4356.webp",
-        "thumb": "assets/img/human/_MG_4356.thumb.webp",
-        "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADQAwCdASoYABAAPxFysFAsJqSisAgBgCIJbACw7A8ljZQHA2py5TAA94rXaz56+gcD7YgbDfFqXLNIkd+9eoCnQVCtkEfUU1CZIbRpUko9TmTThpscqS9bbWryYXdP8y7g1GlBw1Xn2N5Pv++KD1QB85xoUcTU24qW7RCBAAA=",
+        "src": "assets/img/human/IMG_7109m.webp",
+        "thumb": "assets/img/human/IMG_7109m.thumb.webp",
+        "lqip": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAAAwBACdASoYABAAPxFysFAsJqSisAgBgCIJQBdgMX/cHmQfTffQqNrvaGAA/fAgRAsBnOckw3apVzCa6xKCGV+/BAEsx6gWlpfvqz5TbrsRTbv/2z1lFHcvk7BAVXZJfonmK6o9GedDVwjVCud1+kINffSwXqJuwU1hpMApqKQaV/L3iQ9Zjpydkj9ZxqR8sdSy9dJs2+wgAA==",
         "alt": "Human — foto 2",
+        "w": 1000,
+        "h": 667
+      },
+      {
+        "src": "assets/img/human/Parque Marga.webp",
+        "thumb": "assets/img/human/Parque Marga.thumb.webp",
+        "lqip": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAADwAwCdASoYABAAPxFysFAsJqSisAgBgCIJZAAD5elqEIvIwavujXuQAP7Oy7XDwE8LtxmHvOcnxI+HrT+oWy9EILf7l8EMjn7pIjaiatkU9N3Df53B9eZ/YulDdr7HOcyihTRsRXXRdvXOWPmJm0lpYb2ri/EGSxDlhKGpv+2u6jSZC0u4UIjUPQYteZX0uQ54bjo/RQAAAA==",
+        "alt": "Human — foto 3",
         "w": 1000,
         "h": 667
       },
@@ -231,14 +239,6 @@ window.GALERIAS = [
         "src": "assets/img/human/_MG_7518.webp",
         "thumb": "assets/img/human/_MG_7518.thumb.webp",
         "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAABwBACdASoYABAAPxFysFAsJqSisAgBgCIJbACdMoO4AAiX3Z+801JNQTYUAAD9rCmxP3VjwwpBRzN5NouPWgHx2ySOiLdWxTuRhUpPkVp5LdxaleRwEJGBR3oHmJrirNM3qSgk0j2EoSO6U4vIkKIgVx4gAAAA",
-        "alt": "Human — foto 3",
-        "w": 1000,
-        "h": 667
-      },
-      {
-        "src": "assets/img/human/_MG_7823almu2.webp",
-        "thumb": "assets/img/human/_MG_7823almu2.thumb.webp",
-        "lqip": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAwBACdASoYABAAPxFysFAsJqSisAgBgCIJQBdgBA/jJUda4DT7zjw/h0AAzUdVgWAUBAomUllvNPaBM9S4MBV6nGrSwi543N03qN2RAFttMpk5DsHa23r2vdbwGpAlTgdyXkH8mPQ+h+CUFReHNkjtSXmp2FslWeATuXKZdgmctJ9nf688QoBn4BAAAA==",
         "alt": "Human — foto 4",
         "w": 1000,
         "h": 667
@@ -252,33 +252,33 @@ window.GALERIAS = [
         "h": 667
       },
       {
-        "src": "assets/img/human/Bali-26 of 385-0503almu2.webp",
-        "thumb": "assets/img/human/Bali-26 of 385-0503almu2.thumb.webp",
-        "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADwAwCdASoYABAAPxFysFAsJqSisAgBgCIJagCdACEsaIqgX/IbcrYAAP50x7Zjf8OymfhK3dtuXf+1U7XUxWuZq92l8B//UFdvyGS4b/SOvip6yfQajzH/v57Yf8QJC+LNMb90HqHoQ0jn8SLX4DXgtDt9F6rZuKxLIqjgXCjE795IbhQAAA==",
+        "src": "assets/img/human/_MG_4356.webp",
+        "thumb": "assets/img/human/_MG_4356.thumb.webp",
+        "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADQAwCdASoYABAAPxFysFAsJqSisAgBgCIJbACw7A8ljZQHA2py5TAA94rXaz56+gcD7YgbDfFqXLNIkd+9eoCnQVCtkEfUU1CZIbRpUko9TmTThpscqS9bbWryYXdP8y7g1GlBw1Xn2N5Pv++KD1QB85xoUcTU24qW7RCBAAA=",
         "alt": "Human — foto 6",
         "w": 1000,
         "h": 667
       },
       {
-        "src": "assets/img/human/IMG_7109m.webp",
-        "thumb": "assets/img/human/IMG_7109m.thumb.webp",
-        "lqip": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAAAwBACdASoYABAAPxFysFAsJqSisAgBgCIJQBdgMX/cHmQfTffQqNrvaGAA/fAgRAsBnOckw3apVzCa6xKCGV+/BAEsx6gWlpfvqz5TbrsRTbv/2z1lFHcvk7BAVXZJfonmK6o9GedDVwjVCud1+kINffSwXqJuwU1hpMApqKQaV/L3iQ9Zjpydkj9ZxqR8sdSy9dJs2+wgAA==",
+        "src": "assets/img/human/_MG_2306m.webp",
+        "thumb": "assets/img/human/_MG_2306m.thumb.webp",
+        "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADQAwCdASoYABAAPxFysFAsJqSisAgBgCIJQBhQAtassliu8YdCSWAA/p/aHf9fbTEdAYYiWFLsi/trZDxiA7EuwJx+6OsCP38xDTkEQPcNW+iu5+QhlsKkAQMBbKb+znr8b2n8vPX26rESaG5v+if+tlOXVT7OwQtFQAAA",
         "alt": "Human — foto 7",
         "w": 1000,
         "h": 667
       },
       {
-        "src": "assets/img/human/Java-139 of 355-9921almu2.webp",
-        "thumb": "assets/img/human/Java-139 of 355-9921almu2.thumb.webp",
-        "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAABQBACdASoYABAAPxFysFAsJqSisAgBgCIJbAC7MoRgAAwj+0axVyz7NwgAAP7YzsSQT3mvfBRXYmVsQB0EWi8VNQ07ZAoKaV89/k70XvadpamPePtI1JGSUvAs5y1qZoedLCIyJumB3iBoeAeJ9gAA",
+        "src": "assets/img/human/_MG_7823almu2.webp",
+        "thumb": "assets/img/human/_MG_7823almu2.thumb.webp",
+        "lqip": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAwBACdASoYABAAPxFysFAsJqSisAgBgCIJQBdgBA/jJUda4DT7zjw/h0AAzUdVgWAUBAomUllvNPaBM9S4MBV6nGrSwi543N03qN2RAFttMpk5DsHa23r2vdbwGpAlTgdyXkH8mPQ+h+CUFReHNkjtSXmp2FslWeATuXKZdgmctJ9nf688QoBn4BAAAA==",
         "alt": "Human — foto 8",
         "w": 1000,
         "h": 667
       },
       {
-        "src": "assets/img/human/Parque Marga.webp",
-        "thumb": "assets/img/human/Parque Marga.thumb.webp",
-        "lqip": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAADwAwCdASoYABAAPxFysFAsJqSisAgBgCIJZAAD5elqEIvIwavujXuQAP7Oy7XDwE8LtxmHvOcnxI+HrT+oWy9EILf7l8EMjn7pIjaiatkU9N3Df53B9eZ/YulDdr7HOcyihTRsRXXRdvXOWPmJm0lpYb2ri/EGSxDlhKGpv+2u6jSZC0u4UIjUPQYteZX0uQ54bjo/RQAAAA==",
+        "src": "assets/img/human/Bali-26 of 385-0503almu2.webp",
+        "thumb": "assets/img/human/Bali-26 of 385-0503almu2.thumb.webp",
+        "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADwAwCdASoYABAAPxFysFAsJqSisAgBgCIJagCdACEsaIqgX/IbcrYAAP50x7Zjf8OymfhK3dtuXf+1U7XUxWuZq92l8B//UFdvyGS4b/SOvip6yfQajzH/v57Yf8QJC+LNMb90HqHoQ0jn8SLX4DXgtDt9F6rZuKxLIqjgXCjE795IbhQAAA==",
         "alt": "Human — foto 9",
         "w": 1000,
         "h": 667

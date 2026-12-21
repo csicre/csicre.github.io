@@ -51,7 +51,28 @@ function build() {
     const subtitulo = extra.subtitulo || "";
     const pies = Array.isArray(extra.pies) ? extra.pies : [];
 
-    const fotos = g.fotos.map(function (item, j) {
+    // Orden de las fotos: si la galería define "orden" (lista de nombres de
+    // archivo sin extensión), esas van primero en ese orden; el resto
+    // después, en su orden por nombre.
+    const ordenFotos = Array.isArray(extra.orden) ? extra.orden : [];
+    const fotosMeta = g.fotos.slice();
+    if (ordenFotos.length) {
+      const baseOf = function (it) { return typeof it === "string" ? it : it.base; };
+      ordenFotos.forEach(function (b) {
+        if (!fotosMeta.some(function (it) { return baseOf(it) === b; })) {
+          console.warn("  AVISO: \"" + b + "\" (orden) no existe en \"" + g.titulo + "\".");
+        }
+      });
+      fotosMeta.sort(function (a, b) {
+        var ia = ordenFotos.indexOf(baseOf(a));
+        var ib = ordenFotos.indexOf(baseOf(b));
+        if (ia === -1) ia = Infinity;
+        if (ib === -1) ib = Infinity;
+        return ia - ib; // sort estable: los no listados mantienen su orden
+      });
+    }
+
+    const fotos = fotosMeta.map(function (item, j) {
       // Compatibilidad: 'item' puede ser el nombre (string, meta antiguo)
       // o un objeto { base, w, h } (meta nuevo con dimensiones de thumb).
       const base = typeof item === "string" ? item : item.base;
