@@ -1,10 +1,11 @@
 /* ARCHIVO GENERADO automáticamente por scripts/build-galerias.js
    No lo edites a mano: vuelve a ejecutar 'npm run build' tras añadir fotos.
-   Última generación: 2026-12-21T10:39:13.722Z */
+   Última generación: 2026-12-21T10:47:41.107Z */
 window.GALERIAS = [
   {
     "slug": "animal",
     "titulo": "Animal",
+    "hero": true,
     "subtitulo": "",
     "portada": "assets/img/animal/_MG_1675.thumb.webp",
     "portadaLqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAwBACdASoYABAAPxF0tFEsJqUisAgBgCIJbACdMoRwAByxH3RP3t52mOAA+mbpSZZMzNVy4v8O7DXnb0dhPXjQneOsg8lMT/KExFGp9/mMPANsuKUQ5aB9c47tdO7ZuvyPS2/mIW2fNkAZ7L/yZTw3kMAAAA==",
@@ -110,6 +111,7 @@ window.GALERIAS = [
   {
     "slug": "natural",
     "titulo": "Natural",
+    "hero": true,
     "subtitulo": "",
     "portada": "assets/img/natural/_MG_1809.thumb.webp",
     "portadaLqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADwAwCdASoYABAAPxFwsFAsJiSisAgBgCIJZwDImCK5Z4Z0i98hQEuAAP3fXkd3j7bsrr9M4MnM1P08OQ6FixRuqE/Fup7n5VdUvMmmdGTpcmEKNwLBxlrJf4nRBz7/HNRumT7H9RT1AAAA",
@@ -287,6 +289,7 @@ window.GALERIAS = [
   {
     "slug": "human",
     "titulo": "Human",
+    "hero": true,
     "subtitulo": "",
     "portada": "assets/img/human/_MG_7518.thumb.webp",
     "portadaLqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAABwBACdASoYABAAPxFysFAsJqSisAgBgCIJbACdMoO4AAiX3Z+801JNQTYUAAD9rCmxP3VjwwpBRzN5NouPWgHx2ySOiLdWxTuRhUpPkVp5LdxaleRwEJGBR3oHmJrirNM3qSgk0j2EoSO6U4vIkKIgVx4gAAAA",
@@ -480,6 +483,7 @@ window.GALERIAS = [
   {
     "slug": "artificial",
     "titulo": "Artificial",
+    "hero": true,
     "subtitulo": "",
     "portada": "assets/img/artificial/_MG_6544.thumb.webp",
     "portadaLqip": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAABwBACdASoYABAAPxFysFAsJqSisAgBgCIJZAC0+f/gPF0hPISy96q57j5YQAD+2MOfNDJ/E9CDYapL9lhhXavqnDZY8B4/zjfpknq5WLVvk7ejbxEUx43KAgywatTBoAncqM05klGxoJIcGbcVv/Kud5TggikBuCnG7eseibyJAAAA",
@@ -617,6 +621,7 @@ window.GALERIAS = [
   {
     "slug": "timelapse",
     "titulo": "Timelapse",
+    "hero": false,
     "subtitulo": "",
     "portada": "assets/img/timelapse/acacia.thumb.webp",
     "portadaLqip": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAwBACdASoOABgAPxFysFAsJqSisAgBgCIJQBOmUAS2YnJgFJCFGGX/BSAA/pRI43IaP/yafZGlbKWIOxKLj6Vu7326Z7TG3tLbBV+4V2VDRkPUgL64KOjX02AQCSK5MXHKTPoeestcGtA6MuSavufAYtJ2RB+ttPToyjuIPmy2L0XTi+TCdrerPk5xAAAA",

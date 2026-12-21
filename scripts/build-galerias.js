@@ -123,6 +123,8 @@ function build() {
     return {
       slug: g.slug,
       titulo: g.titulo,
+      // "hero": false en galerias.config.json la saca del carrusel de inicio
+      hero: extra.hero !== false,
       subtitulo: subtitulo,
       portada: portadaFoto.thumb,
       portadaLqip: portadaFoto.lqip,

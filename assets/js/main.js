@@ -87,7 +87,10 @@
 
     container.innerHTML = "";
 
-    if (GALERIAS.length === 0) {
+    // Solo las galerías marcadas para el hero (por defecto, todas)
+    var heroGalerias = GALERIAS.filter(function (g) { return g.hero !== false; });
+
+    if (heroGalerias.length === 0) {
       // Sin fotos todavía: deja un fondo neutro
       var empty = document.createElement("figure");
       empty.className = "slide is-active slide-empty";
@@ -95,7 +98,7 @@
       return;
     }
 
-    GALERIAS.forEach(function (g, i) {
+    heroGalerias.forEach(function (g, i) {
       var fig = document.createElement("figure");
       fig.className = "slide" + (i === 0 ? " is-active" : "");
 
