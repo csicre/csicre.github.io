@@ -1,6 +1,6 @@
 /* ARCHIVO GENERADO automáticamente por scripts/build-galerias.js
    No lo edites a mano: vuelve a ejecutar 'npm run build' tras añadir fotos.
-   Última generación: 2026-12-21T11:25:55.248Z */
+   Última generación: 2026-12-21T14:16:49.413Z */
 window.GALERIAS = [
   {
     "slug": "animal",
