@@ -394,7 +394,31 @@
         "tipo": "video"
       },
       {
+        "base": "embalse",
+        "w": 563,
+        "h": 1000,
+        "tipo": "video"
+      },
+      {
+        "base": "genoveses",
+        "w": 563,
+        "h": 1000,
+        "tipo": "video"
+      },
+      {
         "base": "gilbo",
+        "w": 563,
+        "h": 1000,
+        "tipo": "video"
+      },
+      {
+        "base": "morcuera",
+        "w": 563,
+        "h": 1000,
+        "tipo": "video"
+      },
+      {
+        "base": "navia",
         "w": 563,
         "h": 1000,
         "tipo": "video"
