@@ -1,6 +1,6 @@
 /* ARCHIVO GENERADO automáticamente por scripts/build-galerias.js
    No lo edites a mano: vuelve a ejecutar 'npm run build' tras añadir fotos.
-   Última generación: 2026-12-15T12:45:12.195Z */
+   Última generación: 2026-12-21T08:18:52.027Z */
 window.GALERIAS = [
   {
     "slug": "animal",
@@ -10,18 +10,10 @@ window.GALERIAS = [
     "portadaLqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAwBACdASoYABAAPxF0tFEsJqUisAgBgCIJbACdMoRwAByxH3RP3t52mOAA+mbpSZZMzNVy4v8O7DXnb0dhPXjQneOsg8lMT/KExFGp9/mMPANsuKUQ5aB9c47tdO7ZuvyPS2/mIW2fNkAZ7L/yZTw3kMAAAA==",
     "fotos": [
       {
-        "src": "assets/img/animal/_MG_0787.webp",
-        "thumb": "assets/img/animal/_MG_0787.thumb.webp",
-        "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABwAwCdASoYABAAPxFwsFAsJiSisAgBgCIJZQAAGchB0//E3AAA/SYLXSH3yYg3bA6kA5SWkbSLNlzQP4WdpKJeA22PnfsMC9f+CxJUVXXFDcrKAGAkAD9d5x3d+oX62j/DSKYw4yhhZ2RFeRbyCUUSV1AAAA==",
-        "alt": "Animal — foto 1",
-        "w": 1000,
-        "h": 667
-      },
-      {
         "src": "assets/img/animal/_MG_1675.webp",
         "thumb": "assets/img/animal/_MG_1675.thumb.webp",
         "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAwBACdASoYABAAPxF0tFEsJqUisAgBgCIJbACdMoRwAByxH3RP3t52mOAA+mbpSZZMzNVy4v8O7DXnb0dhPXjQneOsg8lMT/KExFGp9/mMPANsuKUQ5aB9c47tdO7ZuvyPS2/mIW2fNkAZ7L/yZTw3kMAAAA==",
-        "alt": "Animal — foto 2",
+        "alt": "Animal — foto 1",
         "w": 1000,
         "h": 667
       },
@@ -29,7 +21,7 @@ window.GALERIAS = [
         "src": "assets/img/animal/_MG_4530.webp",
         "thumb": "assets/img/animal/_MG_4530.thumb.webp",
         "lqip": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAAAwBACdASoYABAAPxFysFAsJqSisAgBgCIJYwC06B4QM25FVCV8WBmMEKAA/evOumu25OQqtP3YlOS+wI55bbz5LICphwiubksfkJpaXQqKoxlP09/pyColNqwlAhl34uXAd8M6Om2YfunNHlGXB7uZKRy9gvLK4XgGazxs8rbSqCoMcg3nSjYt7TSoEi152xnagssAAAA=",
-        "alt": "Animal — foto 3",
+        "alt": "Animal — foto 2",
         "w": 1000,
         "h": 667
       },
@@ -37,15 +29,7 @@ window.GALERIAS = [
         "src": "assets/img/animal/_MG_5069.webp",
         "thumb": "assets/img/animal/_MG_5069.thumb.webp",
         "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADwAwCdASoYABAAPxFysFAsJqSisAgBgCIJZgC7AywBgl144PxOyb+AAP4Zr4nJOx0OP2N6RYzIuP90ccPjXjHJoAsXkLuqBZivDvPefSqu1Lq9OT/5487HUZMwzVOKccgDBdlxbylez434j8nfkFzDXOWyJgTYOUrODPlBAAA=",
-        "alt": "Animal — foto 4",
-        "w": 1000,
-        "h": 667
-      },
-      {
-        "src": "assets/img/animal/_MG_8993.webp",
-        "thumb": "assets/img/animal/_MG_8993.thumb.webp",
-        "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAwBACdASoYABAAPxF4slEsJ6SisAgBgCIJbACdMoAzAAear8usjN8aT0AA1p5v9404SoHPCQNoVJic47s2xUb5w+vOpYxTktbdOW05vEVb07DRxQm8jH/ZM634tzZi/664mMM7e8il1IDAAAA=",
-        "alt": "Animal — foto 5",
+        "alt": "Animal — foto 3",
         "w": 1000,
         "h": 667
       },
@@ -53,7 +37,7 @@ window.GALERIAS = [
         "src": "assets/img/animal/foto-2.webp",
         "thumb": "assets/img/animal/foto-2.thumb.webp",
         "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAAAwBACdASoYABAAPxFysFAsJqSisAgBgCIJZQC/OB0gX1rmjm0LXLDdTAAA/s198ta2VvsbcTnojRIbn0GaMrFAOVekSGleOE/WeuCny4YOwzwXiWYLHAId+FDbMAD63/17X1yLuWdxLz0vI/0DXR3LfZpHjaSZqVlBjht3PB+5yAFHodo3kPQA",
-        "alt": "Animal — foto 6",
+        "alt": "Animal — foto 4",
         "w": 1000,
         "h": 667
       },
@@ -61,7 +45,7 @@ window.GALERIAS = [
         "src": "assets/img/animal/foto-3.webp",
         "thumb": "assets/img/animal/foto-3.thumb.webp",
         "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADwAwCdASoYABAAPxFysFAsJqSisAgBgCIJYgC06CFbQjCaVMoLXwgAAP6MT8JPqORkmJVMWbCZGLkyZlGHboEAuarzC2jL3+9rcLVE+xBem/5AN5bA0aduQYAqII9Y3ElrIgwYnhWFQhbgIEAAAA==",
-        "alt": "Animal — foto 7",
+        "alt": "Animal — foto 5",
         "w": 1000,
         "h": 667
       },
@@ -69,7 +53,7 @@ window.GALERIAS = [
         "src": "assets/img/animal/foto-4.webp",
         "thumb": "assets/img/animal/foto-4.thumb.webp",
         "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAAAwBACdASoYABAAPxFysFAsJqSisAgBgCIJZQCsACHN05+IiqvzYiE4KeAA/fKJkWtFD7T7DLd1K05C0JJSrpKDTyrOwEgHldXtLhZvQ8r9gqVTf6lclA9BhXtzoeRzVtp5Wi4JoiZ2EUD9I5JoQAAA",
-        "alt": "Animal — foto 8",
+        "alt": "Animal — foto 6",
         "w": 1000,
         "h": 667
       },
@@ -77,7 +61,7 @@ window.GALERIAS = [
         "src": "assets/img/animal/foto-5.webp",
         "thumb": "assets/img/animal/foto-5.thumb.webp",
         "lqip": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAABQAwCdASoYABAAPxF0slCsJqSisAgBgCIJaQAAJXmDjydmSADWel8QeMR782v/KstjZSi7Bv4EptWWPNZSzI9N6mKnq0oL1pNmTbQmuO9oMllVfaAAAA==",
-        "alt": "Animal — foto 9",
+        "alt": "Animal — foto 7",
         "w": 1000,
         "h": 667
       },
@@ -85,7 +69,7 @@ window.GALERIAS = [
         "src": "assets/img/animal/foto-6.webp",
         "thumb": "assets/img/animal/foto-6.thumb.webp",
         "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAACwAwCdASoYABAAPxF2sVCsJySisAgBgCIJQBOmUABWdZ+D0Tq2YAD+UxAPW3azkVJlkwj3lgtHbjrTMwbVoB3wo0wbk5BHzpcH6KN2c8u/0tmhUl5eyAsru/RInUy9oIHgqsPfDe5hKIFOqOsAz0L8LZdqJUlHwAA=",
-        "alt": "Animal — foto 10",
+        "alt": "Animal — foto 8",
         "w": 1000,
         "h": 666
       }
