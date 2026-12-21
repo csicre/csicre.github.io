@@ -222,8 +222,7 @@
       meta.className = "album-meta";
       meta.innerHTML =
         '<span class="album-title">' + escapeHtml(g.titulo) + "</span>" +
-        '<span class="album-count">' + g.fotos.length +
-        (g.fotos.length === 1 ? " foto" : " fotos") + "</span>";
+        '<span class="album-count">' + countLabel(g.fotos) + "</span>";
 
       card.appendChild(cover);
       card.appendChild(meta);
@@ -301,6 +300,14 @@
       img.src = foto.thumb;
 
       item.appendChild(img);
+      if (foto.tipo === "video") {
+        item.classList.add("is-video");
+        var badge = document.createElement("span");
+        badge.className = "play-badge";
+        badge.setAttribute("aria-hidden", "true");
+        item.appendChild(badge);
+        item.setAttribute("aria-label", "Reproducir: " + (foto.alt || currentAlbum.titulo));
+      }
       page.appendChild(item);
 
       item.addEventListener("click", function () { openLightbox(globalIndex); });
@@ -461,6 +468,7 @@
     lb.close = document.getElementById("lightboxClose");
     lb.prev = document.getElementById("lightboxPrev");
     lb.next = document.getElementById("lightboxNext");
+    lb.video = document.getElementById("lightboxVideo");
     lb.index = 0;
     if (!lb.root) return;
 
@@ -484,7 +492,9 @@
     addSwipe(lb.root, {
       onLeft: function () { stepLightbox(1); },
       onRight: function () { stepLightbox(-1); },
-      onDown: function () { closeLightbox(); }
+      onDown: function () { closeLightbox(); },
+      // Los gestos sobre el vídeo son para sus controles (barra de progreso)
+      ignore: function (t) { return t === lb.video; }
     });
 
     // Flechas de paginación de la matriz de miniaturas
@@ -498,6 +508,9 @@
     if (!currentAlbum) return;
     lb.lastFocus = document.activeElement; // recuerda dónde estaba el foco
     lb.index = i;
+    var single = currentAlbum.fotos.length < 2;
+    lb.prev.style.display = single ? "none" : "";
+    lb.next.style.display = single ? "none" : "";
     updateLightbox();
     lb.root.classList.add("open");
     lb.root.setAttribute("aria-hidden", "false");
@@ -506,7 +519,17 @@
     if (lb.close) lb.close.focus();
   }
 
+  // Detiene y descarga el vídeo del visor (al cerrar o cambiar de elemento).
+  function stopVideo() {
+    if (!lb.video || lb.video.hidden) return;
+    lb.video.pause();
+    lb.video.removeAttribute("src");
+    lb.video.load();
+    lb.video.hidden = true;
+  }
+
   function closeLightbox() {
+    stopVideo();
     lb.root.classList.remove("open");
     lb.root.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
@@ -519,6 +542,7 @@
   function stepLightbox(dir) {
     if (!currentAlbum) return;
     var n = currentAlbum.fotos.length;
+    if (n < 2) return; // un solo elemento: nada que pasar (y no reinicia el vídeo)
     lb.index = (lb.index + dir + n) % n;
     // dir: +1 = "siguiente", -1 = "anterior". Marca la dirección para la
     // transición de deslizamiento al cambiar de foto.
@@ -542,6 +566,37 @@
 
     lb.caption.textContent =
       currentAlbum.titulo + " · " + (lb.index + 1) + "/" + currentAlbum.fotos.length;
+
+    stopVideo();
+
+    // Vídeo: se muestra en el <video> del visor (con el fotograma de portada
+    // mientras carga) y se oculta la foto. Sin animación de cruce.
+    if (foto.tipo === "video" && lb.video) {
+      clearLightboxAnim();
+      lb.root.classList.remove("is-loading");
+      lb.img.hidden = true;
+      lb.video.hidden = false;
+      lb.video.poster = foto.src;
+      lb.video.setAttribute("aria-label", foto.alt || currentAlbum.titulo);
+      lb.video.src = foto.video;
+      lb.video.muted = false;
+      // Se abre con un clic (gesto del usuario), así que suele poder sonar;
+      // si el navegador lo bloquea, arranca en silencio.
+      var p = lb.video.play();
+      if (p && p.catch) {
+        p.catch(function () { lb.video.muted = true; lb.video.play().catch(function () {}); });
+      }
+      preloadNeighbors();
+      return;
+    }
+    // Si venimos de un vídeo, la <img> tiene una foto antigua: se vacía y se
+    // entra sin cruce para no mostrarla de golpe.
+    if (lb.img.hidden) {
+      lb.img.hidden = false;
+      lb.img.removeAttribute("src");
+      lb.img.alt = "";
+      dir = undefined;
+    }
 
     // Muestra la nueva foto con la animación de entrada adecuada.
     var show = function () {
@@ -642,6 +697,7 @@
 
     el.addEventListener("touchstart", function (e) {
       if (e.touches.length !== 1) { tracking = false; return; }
+      if (cb.ignore && cb.ignore(e.target)) { tracking = false; return; }
       var t = e.touches[0];
       x0 = t.clientX; y0 = t.clientY; t0 = Date.now();
       tracking = true;
@@ -663,6 +719,16 @@
         if (cb.onDown) cb.onDown();
       }
     }, { passive: true });
+  }
+
+  // "8 fotos", "1 vídeo", "5 fotos · 1 vídeo"
+  function countLabel(items) {
+    var v = items.filter(function (f) { return f.tipo === "video"; }).length;
+    var f = items.length - v;
+    var parts = [];
+    if (f) parts.push(f + (f === 1 ? " foto" : " fotos"));
+    if (v) parts.push(v + (v === 1 ? " vídeo" : " vídeos"));
+    return parts.join(" · ");
   }
 
   function escapeHtml(s) {

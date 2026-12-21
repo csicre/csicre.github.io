@@ -27,6 +27,16 @@ const LQIP_OUT = path.join(ROOT, "assets", "js", "lqip.json");
 const META_OUT = path.join(ROOT, "assets", "js", "galerias.meta.json");
 
 const SRC_EXT = [".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff"];
+const VIDEO_EXT = [".mp4", ".mov", ".m4v"];
+const VIDEO_OUT = path.join(ROOT, "assets", "video");
+const VIDEO_CRF = 26;       // calidad H.264 (más alto = más ligero)
+const VIDEO_MAX = 1920;     // lado largo máximo del vídeo web
+const POSTER_AT = "1";      // segundo del que se saca el fotograma de portada
+
+// ffmpeg es opcional: sin él, los vídeos se ignoran con un aviso.
+let FFMPEG = null;
+try { FFMPEG = require("ffmpeg-static"); } catch (e) { FFMPEG = null; }
+const { execFileSync } = require("child_process");
 const LARGE_MAX = 3200;   // lado largo de la foto del visor (antes 2560)
 const THUMB_MAX = 1000;
 const LQIP_MAX = 24;
@@ -37,6 +47,9 @@ const lqipMap = {};
 
 function isImage(f) {
   return SRC_EXT.indexOf(path.extname(f).toLowerCase()) !== -1;
+}
+function isVideo(f) {
+  return VIDEO_EXT.indexOf(path.extname(f).toLowerCase()) !== -1;
 }
 function baseName(f) {
   return path.basename(f, path.extname(f));
@@ -94,6 +107,46 @@ async function processPhoto(input, outDir, base, publicPath) {
   return { w: thumbInfo.width, h: thumbInfo.height };
 }
 
+/* Vídeo: genera assets/video/<slug>/<base>.mp4 (H.264 + AAC, faststart para
+   que empiece a reproducirse antes de descargarse entero) y un fotograma de
+   portada que se procesa como una foto más (webp grande, miniatura y LQIP).
+   Si el .mp4 de salida ya es más reciente que el original, no se recodifica. */
+async function processVideo(input, slug, base) {
+  const outDir = path.join(VIDEO_OUT, slug);
+  fs.mkdirSync(outDir, { recursive: true });
+  const out = path.join(outDir, base + ".mp4");
+
+  const fresh = fs.existsSync(out) &&
+    fs.statSync(out).mtimeMs >= fs.statSync(input).mtimeMs;
+  if (!fresh) {
+    execFileSync(FFMPEG, [
+      "-y", "-hide_banner", "-loglevel", "error",
+      "-i", input,
+      "-vf", "scale='if(gt(iw,ih),min(" + VIDEO_MAX + ",iw),-2)':'if(gt(iw,ih),-2,min(" + VIDEO_MAX + ",ih))'",
+      "-c:v", "libx264", "-preset", "slow", "-crf", String(VIDEO_CRF),
+      "-pix_fmt", "yuv420p",
+      "-c:a", "aac", "-b:a", "128k",
+      "-movflags", "+faststart",
+      out
+    ], { stdio: "inherit" });
+  }
+
+  // Fotograma de portada -> se trata como foto (webp, thumb, LQIP)
+  const frame = path.join(outDir, base + ".poster.tmp.png");
+  execFileSync(FFMPEG, [
+    "-y", "-hide_banner", "-loglevel", "error",
+    "-ss", POSTER_AT, "-i", input, "-frames:v", "1", frame
+  ], { stdio: "inherit" });
+
+  const publicPath = "assets/img/" + slug + "/" + base + ".webp";
+  const dim = await processPhoto(frame, path.join(OUT, slug), base, publicPath);
+  fs.unlinkSync(frame);
+
+  const mb = (fs.statSync(out).size / 1048576).toFixed(1);
+  console.log("  " + base + ".mp4 (" + mb + " MB)" + (fresh ? " [sin cambios]" : ""));
+  return dim;
+}
+
 async function run() {
   if (!fs.existsSync(SRC)) {
     console.error("No existe assets/originales/. Pon ahí una carpeta por galería.");
@@ -111,7 +164,14 @@ async function run() {
 
   for (const name of dirs) {
     const dir = path.join(SRC, name);
-    const files = fs.readdirSync(dir).filter(isImage).sort(naturalSort);
+    let videos = fs.readdirSync(dir).filter(isVideo);
+    if (videos.length && !FFMPEG) {
+      console.warn("AVISO: \"" + name + "\" tiene vídeos pero falta ffmpeg-static (npm install); se ignoran.");
+      videos = [];
+    }
+    const files = fs.readdirSync(dir)
+      .filter(function (f) { return isImage(f) || videos.indexOf(f) !== -1; })
+      .sort(naturalSort);
     if (files.length === 0) continue;
 
     let slug = slugify(name);
@@ -122,6 +182,11 @@ async function run() {
     const fotos = [];
     for (const f of files) {
       const base = baseName(f);
+      if (isVideo(f)) {
+        const vdim = await processVideo(path.join(dir, f), slug, base);
+        fotos.push({ base: base, w: vdim.w, h: vdim.h, tipo: "video" });
+        continue;
+      }
       const publicPath = "assets/img/" + slug + "/" + base + ".webp";
       const dim = await processPhoto(path.join(dir, f), path.join(OUT, slug), base, publicPath);
       fotos.push({ base: base, w: dim.w, h: dim.h });

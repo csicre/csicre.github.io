@@ -555,6 +555,36 @@ a { color: inherit; text-decoration: none; }
   filter: grayscale(0%) brightness(1);
 }
 
+/* Miniatura de vídeo: botón de "play" centrado sobre el fotograma */
+.gallery-item .play-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 64px;
+  height: 64px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(10, 10, 10, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  pointer-events: none;
+  transition: background 0.4s var(--ease), transform 0.4s var(--ease);
+}
+.gallery-item .play-badge::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 54%;
+  transform: translate(-50%, -50%);
+  border-style: solid;
+  border-width: 11px 0 11px 18px;
+  border-color: transparent transparent transparent #fff;
+}
+.gallery-item:hover .play-badge,
+.gallery-item:focus-visible .play-badge {
+  background: rgba(10, 10, 10, 0.65);
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
 /* Aparición al hacer scroll */
 .reveal {
   opacity: 0;
@@ -758,6 +788,7 @@ a { color: inherit; text-decoration: none; }
   object-fit: contain;
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
 }
+.lightbox-video { background: #000; outline: none; }
 
 /* Indicador de carga: aparece mientras la foto grande se descarga */
 .lightbox-spinner {

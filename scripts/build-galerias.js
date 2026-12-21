@@ -87,6 +87,12 @@ function build() {
         lqip: lqip[src] || "",
         alt: alt
       };
+      // Vídeo: 'src' es el fotograma de portada (poster) y 'video' el .mp4.
+      if (item && item.tipo === "video") {
+        foto.tipo = "video";
+        foto.video = "assets/video/" + g.slug + "/" + base + ".mp4";
+        if (!pies[j]) foto.alt = g.titulo + " — vídeo " + (j + 1);
+      }
       // Dimensiones de la miniatura (si el meta las trae): sirven para
       // reservar el hueco con la proporción real y no descuadrar la rejilla.
       if (item && typeof item === "object" && item.w && item.h) {
