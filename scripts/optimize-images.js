@@ -44,6 +44,9 @@ const QUALITY = 88;       // calidad WebP del visor (antes 82)
 const THUMB_QUALITY = 80; // calidad WebP de la miniatura (antes 78)
 
 const lqipMap = {};
+// LQIP de la ejecución anterior: permite saltar las fotos que no han cambiado
+let prevLqip = {};
+try { prevLqip = JSON.parse(fs.readFileSync(LQIP_OUT, "utf8")); } catch (e) { prevLqip = {}; }
 
 function isImage(f) {
   return SRC_EXT.indexOf(path.extname(f).toLowerCase()) !== -1;
@@ -79,6 +82,19 @@ async function processPhoto(input, outDir, base, publicPath) {
   fs.mkdirSync(outDir, { recursive: true });
   const large = path.join(outDir, base + ".webp");
   const thumb = path.join(outDir, base + ".thumb.webp");
+
+  // Si ya existen la foto grande y la miniatura, son más recientes que el
+  // original y tenemos su LQIP de una ejecución anterior, no se rehace nada.
+  // Para forzar que se regenere una foto: borra su .webp de assets/img/.
+  const srcTime = fs.statSync(input).mtimeMs;
+  if (prevLqip[publicPath] &&
+      fs.existsSync(large) && fs.statSync(large).mtimeMs >= srcTime &&
+      fs.existsSync(thumb) && fs.statSync(thumb).mtimeMs >= srcTime) {
+    lqipMap[publicPath] = prevLqip[publicPath];
+    const m = await sharp(thumb).metadata();
+    console.log("  " + base + ".webp [sin cambios]");
+    return { w: m.width, h: m.height };
+  }
 
   await sharp(input)
     .rotate()
