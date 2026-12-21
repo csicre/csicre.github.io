@@ -1,5 +1,5 @@
 {
-  "_comentario": "OPCIONAL. El título de cada galería es el nombre de su carpeta en assets/originales/. Por 'slug' (nombre de carpeta en minúsculas y con guiones) puedes añadir: 'portada' (nombre del archivo SIN extensión que saldrá en grande: portada de la colección y diapositiva del hero), 'subtitulo' y 'pies' (una descripción por foto, en el orden de los archivos, usada como texto alternativo para SEO). 'orden' dentro de una galería (lista de nombres de archivo SIN extensión) pone esas fotos primero en ese orden; el resto va después. 'hero': false saca la galería del carrusel de inicio (sigue en Colecciones). 'orden' (abajo, en la raíz) fija el orden de las colecciones. Tras editar: npm run build (o node scripts/build-galerias.js).",
+  "_comentario": "OPCIONAL. El título de cada galería es el nombre de su carpeta en assets/originales/. Por 'slug' (nombre de carpeta en minúsculas y con guiones) puedes añadir: 'portada' (nombre del archivo SIN extensión que saldrá en grande: portada de la colección y diapositiva del hero), 'subtitulo' y 'pies' (una descripción por foto, en el orden de los archivos, usada como texto alternativo para SEO). 'orden' dentro de una galería (lista de nombres de archivo SIN extensión) pone esas fotos primero en ese orden; el resto va después. 'hero': false saca la galería del carrusel de inicio (sigue en Colecciones). 'filas': nº de filas por página al abrir la galería (p. ej. 1 para miniaturas verticales; por defecto, páginas de 8). 'orden' (abajo, en la raíz) fija el orden de las colecciones. Tras editar: npm run build (o node scripts/build-galerias.js).",
   "orden": ["animal", "natural", "human", "artificial"],
   "galerias": {
     "animal": { "portada": "_MG_1675", "subtitulo": "", "pies": [] },
@@ -21,6 +21,6 @@
       ]
     },
     "artificial": { "portada": "_MG_6544", "subtitulo": "", "pies": [] },
-    "timelapse": { "hero": false }
+    "timelapse": { "hero": false, "filas": 1 }
   }
 }

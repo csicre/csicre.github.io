@@ -242,6 +242,31 @@
   var GALLERY_PAGE_SIZE = 8;
   var currentPage = 0;
 
+  // Columnas de la rejilla según el ancho (mismos cortes que style.css)
+  function gridColumns() {
+    if (window.matchMedia("(max-width: 520px)").matches) return 2;
+    if (window.matchMedia("(max-width: 860px)").matches) return 3;
+    return 4;
+  }
+
+  // Fotos por página: si la galería define "filas", una página = filas x
+  // columnas visibles (p. ej. Timelapse: una sola fila); si no, 8.
+  function pageSize() {
+    if (currentAlbum && currentAlbum.filas) return currentAlbum.filas * gridColumns();
+    return GALLERY_PAGE_SIZE;
+  }
+
+  // Al cambiar de ancho, las galerías por filas recalculan su paginación
+  var lastPageSize = 0;
+  window.addEventListener("resize", function () {
+    if (!currentAlbum || !currentAlbum.filas || galleryAnimating) return;
+    var size = pageSize();
+    if (size === lastPageSize) return;
+    var firstIndex = currentPage * lastPageSize; // conserva la primera foto visible
+    currentPage = Math.floor(firstIndex / size);
+    renderGalleryPage();
+  });
+
   function openAlbum(g) {
     currentAlbum = g;
     if (!g.fotos || g.fotos.length === 0) return;
@@ -265,7 +290,7 @@
 
   function pageCount() {
     if (!currentAlbum) return 0;
-    return Math.ceil(currentAlbum.fotos.length / GALLERY_PAGE_SIZE);
+    return Math.ceil(currentAlbum.fotos.length / pageSize());
   }
 
   var galleryAnimating = false;
@@ -275,8 +300,10 @@
     var page = document.createElement("div");
     page.className = "gallery-page";
 
-    var start = pageIndex * GALLERY_PAGE_SIZE;
-    var slice = currentAlbum.fotos.slice(start, start + GALLERY_PAGE_SIZE);
+    var size = pageSize();
+    lastPageSize = size;
+    var start = pageIndex * size;
+    var slice = currentAlbum.fotos.slice(start, start + size);
 
     slice.forEach(function (foto, j) {
       var globalIndex = start + j; // índice real en currentAlbum.fotos

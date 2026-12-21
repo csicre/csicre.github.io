@@ -1,6 +1,6 @@
 /* ARCHIVO GENERADO automáticamente por scripts/build-galerias.js
    No lo edites a mano: vuelve a ejecutar 'npm run build' tras añadir fotos.
-   Última generación: 2026-12-21T10:47:41.107Z */
+   Última generación: 2026-12-21T11:14:04.107Z */
 window.GALERIAS = [
   {
     "slug": "animal",
@@ -622,6 +622,7 @@ window.GALERIAS = [
     "slug": "timelapse",
     "titulo": "Timelapse",
     "hero": false,
+    "filas": 1,
     "subtitulo": "",
     "portada": "assets/img/timelapse/acacia.thumb.webp",
     "portadaLqip": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAwBACdASoOABgAPxFysFAsJqSisAgBgCIJQBOmUAS2YnJgFJCFGGX/BSAA/pRI43IaP/yafZGlbKWIOxKLj6Vu7326Z7TG3tLbBV+4V2VDRkPUgL64KOjX02AQCSK5MXHKTPoeestcGtA6MuSavufAYtJ2RB+ttPToyjuIPmy2L0XTi+TCdrerPk5xAAAA",
@@ -637,12 +638,52 @@ window.GALERIAS = [
         "h": 1000
       },
       {
+        "src": "assets/img/timelapse/embalse.webp",
+        "thumb": "assets/img/timelapse/embalse.thumb.webp",
+        "lqip": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACwAwCdASoOABgAPxFysVCsJqSisAgBgCIJZQC/OCHYHRh8sluuwAD+1pKEYyOKIKc810iUl9uMswsm4y05JS2zZ+48iHcsyWoXM83pV3QopJok1+wCAAAA",
+        "alt": "Timelapse — vídeo 2",
+        "tipo": "video",
+        "video": "assets/video/timelapse/embalse.mp4",
+        "w": 563,
+        "h": 1000
+      },
+      {
+        "src": "assets/img/timelapse/genoveses.webp",
+        "thumb": "assets/img/timelapse/genoveses.thumb.webp",
+        "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAQBACdASoOABgAPxF2sVCsJySisAgBgCIJZACdMoAJ9Kd5I6rJH+rB4AD++P26Ezp49FD9I5t1ct3mkPNwYxiiWyIMuhen/XviL1S8wIJlaMKM8DDqK4AtdoqANcTPS94bvJ8K4pqdIscS0EL8RPkxIAA=",
+        "alt": "Timelapse — vídeo 3",
+        "tipo": "video",
+        "video": "assets/video/timelapse/genoveses.mp4",
+        "w": 563,
+        "h": 1000
+      },
+      {
         "src": "assets/img/timelapse/gilbo.webp",
         "thumb": "assets/img/timelapse/gilbo.thumb.webp",
         "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADwAwCdASoOABgAPxFysFAsJqSisAgBgCIJYwDKABtZ6NLLRSQwIgjYAPoDuTMVGgLJSBgMp8MLV5NPIlUqyxS4K5bZpsoh996W4ULihuVcfmshfpRZLAPD/CcWGUiq2n62zPz5VTtyQIME+eAAAA==",
-        "alt": "Timelapse — vídeo 2",
+        "alt": "Timelapse — vídeo 4",
         "tipo": "video",
         "video": "assets/video/timelapse/gilbo.mp4",
+        "w": 563,
+        "h": 1000
+      },
+      {
+        "src": "assets/img/timelapse/morcuera.webp",
+        "thumb": "assets/img/timelapse/morcuera.thumb.webp",
+        "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADwAwCdASoOABgAPxFwsFAsJiSisAgBgCIJYwCsAB0+OT1tJJ34Yq8wAP7rCrNG+WKlafKg7k+L33Dk3k+hrMvJ4HEA+zdm6/xmxtQw8uiMDXSTrzM0Ic/lOdFmOso5E6J2lkNxmBvOBr6tcAA=",
+        "alt": "Timelapse — vídeo 5",
+        "tipo": "video",
+        "video": "assets/video/timelapse/morcuera.mp4",
+        "w": 563,
+        "h": 1000
+      },
+      {
+        "src": "assets/img/timelapse/navia.webp",
+        "thumb": "assets/img/timelapse/navia.thumb.webp",
+        "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAQBACdASoOABgAPxF6tFAsKCUisAgBgCIJaACdAGYRf6HFAUrrfLA8AAD+8faIeCtp2SeFQt0RI5GNG8nYd1cXW8IIi1T37MqarjRO8cju+39T81HCyNVU7dcEffWUAFVrpgpUZiGiihWs78AAAA==",
+        "alt": "Timelapse — vídeo 6",
+        "tipo": "video",
+        "video": "assets/video/timelapse/navia.mp4",
         "w": 563,
         "h": 1000
       },
@@ -650,7 +691,7 @@ window.GALERIAS = [
         "src": "assets/img/timelapse/tabernas.webp",
         "thumb": "assets/img/timelapse/tabernas.thumb.webp",
         "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACwAwCdASoOABgAPxFysFAsJqSisAgBgCIJYwDImAmtXR5wMSV4AABhQIzstm6OEJn6bTTDHCdGAlu++875z6DBVFOf8W1oQCPDpp6QWEHo1UCpyAEONLvV35IAAA==",
-        "alt": "Timelapse — vídeo 3",
+        "alt": "Timelapse — vídeo 7",
         "tipo": "video",
         "video": "assets/video/timelapse/tabernas.mp4",
         "w": 563,

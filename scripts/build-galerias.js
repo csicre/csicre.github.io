@@ -125,6 +125,8 @@ function build() {
       titulo: g.titulo,
       // "hero": false en galerias.config.json la saca del carrusel de inicio
       hero: extra.hero !== false,
+      // "filas": nº de filas por página de la rejilla (por defecto, 8 fotos)
+      filas: extra.filas > 0 ? extra.filas : undefined,
       subtitulo: subtitulo,
       portada: portadaFoto.thumb,
       portadaLqip: portadaFoto.lqip,
